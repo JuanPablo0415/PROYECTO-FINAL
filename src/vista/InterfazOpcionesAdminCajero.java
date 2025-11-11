@@ -4,6 +4,11 @@
  */
 package vista;
 
+import controlador.CControlAdmin;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import modelo.CCajeros;
+
 /**
  *
  * @author juanp
@@ -13,8 +18,23 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
     /**
      * Creates new form InterfazOpcionesAdmin
      */
+    //modelo para manipular la tabla
+    DefaultTableModel modelo;
+    CControlAdmin c = new CControlAdmin();
+
     public InterfazOpcionesAdminCajero() {
         initComponents();
+
+        //inicio el modelo para manipular la tabla
+        modelo = (DefaultTableModel) tabla.getModel();
+
+        // Mostrar líneas de la tabla
+        tabla.setShowHorizontalLines(true);
+        tabla.setShowVerticalLines(true);
+
+        // Color de las líneas
+        tabla.setGridColor(java.awt.Color.BLACK);
+
     }
 
     /**
@@ -32,12 +52,10 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
         lb20 = new javax.swing.JLabel();
         lb50 = new javax.swing.JLabel();
         lb100 = new javax.swing.JLabel();
-        lestado = new javax.swing.JLabel();
-        billetes10 = new javax.swing.JTextField();
+        Billetes10 = new javax.swing.JTextField();
         Billetes20 = new javax.swing.JTextField();
         Billetes50 = new javax.swing.JTextField();
         Billetes100 = new javax.swing.JTextField();
-        estado = new javax.swing.JTextField();
         listar = new javax.swing.JButton();
         agregar = new javax.swing.JButton();
         eliminar = new javax.swing.JButton();
@@ -48,6 +66,10 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
         agregarbilletes = new javax.swing.JButton();
         quitarbilletes = new javax.swing.JButton();
         opcionesbilletes = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        salida = new javax.swing.JTextArea();
+        jLabel1 = new javax.swing.JLabel();
+        idcajero = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -68,9 +90,12 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
 
         lb100.setText("Billetes 100mil");
 
-        lestado.setText("Estado");
-
         listar.setText("Listar");
+        listar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                listarActionPerformed(evt);
+            }
+        });
 
         agregar.setText("Agregar");
         agregar.addActionListener(new java.awt.event.ActionListener() {
@@ -80,8 +105,18 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
         });
 
         eliminar.setText("Eliminar");
+        eliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                eliminarActionPerformed(evt);
+            }
+        });
 
         editar.setText("Editar");
+        editar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                editarActionPerformed(evt);
+            }
+        });
 
         tabla.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -106,20 +141,79 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
         });
 
         quitarbilletes.setText("Quitar");
+        quitarbilletes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                quitarbilletesActionPerformed(evt);
+            }
+        });
 
         opcionesbilletes.setText("Billetes");
+
+        salida.setColumns(20);
+        salida.setRows(5);
+        jScrollPane1.setViewportView(salida);
+
+        jLabel1.setText("Id:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(47, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 839, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(113, 113, 113)
+                                .addComponent(lopcionescajeros))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(listar)
+                                    .addComponent(agregar))
+                                .addGap(56, 56, 56)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(eliminar)
+                                    .addComponent(editar))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 312, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(73, 73, 73)
+                                .addComponent(agregarbilletes)
+                                .addGap(46, 46, 46)
+                                .addComponent(quitarbilletes))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(opcionesbilletes)
+                                .addGap(76, 76, 76)))))
+                .addGap(45, 45, 45))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(regresar)
+                .addGap(417, 417, 417))
             .addGroup(layout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addGap(366, 366, 366)
+                .addComponent(ltitulo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lb10)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(billetes10, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(29, 29, 29)
+                        .addComponent(lb10))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(idcajero, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(Billetes10, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(lb20)
                         .addGap(18, 18, 18)
@@ -132,51 +226,7 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
                         .addComponent(lb100)
                         .addGap(18, 18, 18)
                         .addComponent(Billetes100, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(21, 21, 21))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lestado)
-                        .addGap(18, 18, 18)
-                        .addComponent(estado, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(55, 55, 55)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(eliminar)
-                            .addComponent(listar))
-                        .addGap(56, 56, 56)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(agregar)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(editar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(agregarbilletes))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(148, 148, 148)
-                        .addComponent(lopcionescajeros)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(46, 46, 46)
-                        .addComponent(quitarbilletes)
-                        .addGap(152, 152, 152))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(opcionesbilletes)
-                        .addGap(223, 223, 223))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(47, Short.MAX_VALUE)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 839, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(45, 45, 45))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(366, 366, 366)
-                        .addComponent(ltitulo))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(402, 402, 402)
-                        .addComponent(regresar)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(21, 21, 21))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -189,50 +239,173 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
                     .addComponent(lb20)
                     .addComponent(lb50)
                     .addComponent(lb100)
-                    .addComponent(billetes10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Billetes10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Billetes20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Billetes50, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Billetes100, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(55, 55, 55)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lestado)
-                    .addComponent(estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(32, 32, 32)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(idcajero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(41, 41, 41)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lopcionescajeros)
-                    .addComponent(opcionesbilletes))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(listar)
-                    .addComponent(editar)
-                    .addComponent(agregarbilletes)
-                    .addComponent(quitarbilletes))
-                .addGap(46, 46, 46)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(eliminar)
-                    .addComponent(agregar))
-                .addGap(18, 18, 18)
-                .addComponent(regresar)
-                .addGap(24, 24, 24))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(opcionesbilletes)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(agregarbilletes)
+                            .addComponent(quitarbilletes))
+                        .addGap(95, 95, 95)
+                        .addComponent(regresar)
+                        .addGap(16, 16, 16))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lopcionescajeros)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(listar)
+                                    .addComponent(editar))
+                                .addGap(46, 46, 46)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(agregar)
+                                    .addComponent(eliminar)))
+                            .addComponent(jScrollPane1))
+                        .addGap(93, 93, 93))))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_regresarActionPerformed
-        InterfazAdmin inter=new InterfazAdmin();
+        InterfazAdmin inter = new InterfazAdmin();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_regresarActionPerformed
 
     private void agregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarActionPerformed
-        // TODO add your handling code here:
+        if (!Billetes10.getText().trim().isEmpty() && !Billetes20.getText().trim().isEmpty() && !Billetes50.getText().trim().isEmpty() && !Billetes100.getText().trim().isEmpty()) {
+            int ndiez = Integer.parseInt(Billetes10.getText().trim());
+            int nveinte = Integer.parseInt(Billetes20.getText().trim());
+            int ncincuenta = Integer.parseInt(Billetes50.getText().trim());
+            int ncien = Integer.parseInt(Billetes100.getText().trim());
+
+            boolean bandera = c.ingresarcajero(ndiez, nveinte, ncincuenta, ncien);
+
+            if (bandera) {
+                salida.setText("El cajero ha sido agregado correctamente");
+            } else {
+                salida.setText("El cajero no ha podido ser agregado");
+            }
+
+        } else {
+            salida.setText("Por favor complete todos los campos antes de agregar el cajero");
+        }
     }//GEN-LAST:event_agregarActionPerformed
 
     private void agregarbilletesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarbilletesActionPerformed
-        // TODO add your handling code here:
+        if (!idcajero.getText().trim().isEmpty() && !Billetes10.getText().trim().isEmpty() && !Billetes20.getText().trim().isEmpty() && !Billetes50.getText().trim().isEmpty() && !Billetes100.getText().trim().isEmpty()) {
+            int idcaj = Integer.parseInt(idcajero.getText().trim());
+            int ndiez = Integer.parseInt(Billetes10.getText().trim());
+            int nveinte = Integer.parseInt(Billetes20.getText().trim());
+            int ncincuenta = Integer.parseInt(Billetes50.getText().trim());
+            int ncien = Integer.parseInt(Billetes100.getText().trim());
+
+            int valor = c.agregarbilletescaj(idcaj, ndiez, nveinte, ncincuenta, ncien);
+
+            if (valor == 1) {
+                salida.setText("Se ha agregado billetes al cajero correctamente");
+            } else if (valor == -1) {
+                salida.setText("El cajero esta ocupado");
+            } else if (valor == 0) {
+                salida.setText("El cajero con este id no existe");
+            }
+        } else {
+            salida.setText("Ingrese datos para agregar billetes al cajero");
+        }
     }//GEN-LAST:event_agregarbilletesActionPerformed
+
+    private void listarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listarActionPerformed
+        modelo.setRowCount(0);
+
+        ArrayList<CCajeros> listacajeros = new ArrayList<>();
+        listacajeros = c.listaracajeros();
+
+        for (CCajeros cajero : listacajeros) {
+            modelo.addRow(new Object[]{cajero.getId(), cajero.getNdiez(), cajero.getNveinte(), cajero.getNcincuenta(), cajero.getNcien(), cajero.getEstado()});
+        }
+
+        // Mostrar mensaje según el resultado
+        if (modelo.getRowCount() == 0) {
+            salida.setText("No se encontraron cajeros");
+        } else {
+            salida.setText("Cajeros encontrados: " + modelo.getRowCount());
+        }
+    }//GEN-LAST:event_listarActionPerformed
+
+    private void editarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarActionPerformed
+        if (!idcajero.getText().trim().isEmpty() && !Billetes10.getText().trim().isEmpty() && !Billetes20.getText().trim().isEmpty() && !Billetes50.getText().trim().isEmpty() && !Billetes100.getText().trim().isEmpty()) {
+            int idcaj = Integer.parseInt(idcajero.getText().trim());
+            int ndiez = Integer.parseInt(Billetes10.getText().trim());
+            int nveinte = Integer.parseInt(Billetes20.getText().trim());
+            int ncincuenta = Integer.parseInt(Billetes50.getText().trim());
+            int ncien = Integer.parseInt(Billetes100.getText().trim());
+
+            int valor = c.editarcajero(idcaj, ndiez, nveinte, ncincuenta, ncien);
+
+            if (valor == 1) {
+                salida.setText("El cajero ha sido editado correctamente");
+            } else if (valor == -1) {
+                salida.setText("El cajero esta ocupado");
+            } else if (valor == 0) {
+                salida.setText("El cajero con este id no existe");
+            }
+        } else {
+            salida.setText("Ingrese datos para editar el cajero");
+        }
+    }//GEN-LAST:event_editarActionPerformed
+
+    private void eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eliminarActionPerformed
+        if (!idcajero.getText().trim().isEmpty()) {
+            int idcaj = Integer.parseInt(idcajero.getText().trim());
+            int valor = c.eliminarcajero(idcaj);
+
+            if (valor == 1) {
+                salida.setText("El cajero se elimino correctamente");
+            } else if (valor == 0) {
+                salida.setText("El cajero esta ocupado");
+            } else if (valor == -1) {
+                salida.setText("El cajero con este id no existe");
+            }
+        } else {
+            salida.setText("ingrese un id para borrar un cajero");
+        }
+    }//GEN-LAST:event_eliminarActionPerformed
+
+    private void quitarbilletesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitarbilletesActionPerformed
+         if (!idcajero.getText().trim().isEmpty() && !Billetes10.getText().trim().isEmpty() && !Billetes20.getText().trim().isEmpty() && !Billetes50.getText().trim().isEmpty() && !Billetes100.getText().trim().isEmpty()) {
+            int idcaj = Integer.parseInt(idcajero.getText().trim());
+            int ndiez = Integer.parseInt(Billetes10.getText().trim());
+            int nveinte = Integer.parseInt(Billetes20.getText().trim());
+            int ncincuenta = Integer.parseInt(Billetes50.getText().trim());
+            int ncien = Integer.parseInt(Billetes100.getText().trim());
+
+            int valor = c.quitarbilletescaj(idcaj, ndiez, nveinte, ncincuenta, ncien);
+
+            if (valor == 1) {
+                salida.setText("Se ha quitado billetes al cajero correctamente");
+            } else if (valor == -1) {
+                salida.setText("El cajero esta ocupado");
+            } else if (valor == 0) {
+                salida.setText("El cajero con este id no existe");
+            }
+        } else {
+            salida.setText("Ingrese datos para quitar billetes al cajero");
+        }
+    }//GEN-LAST:event_quitarbilletesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -271,27 +444,29 @@ public class InterfazOpcionesAdminCajero extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField Billetes10;
     private javax.swing.JTextField Billetes100;
     private javax.swing.JTextField Billetes20;
     private javax.swing.JTextField Billetes50;
     private javax.swing.JButton agregar;
     private javax.swing.JButton agregarbilletes;
-    private javax.swing.JTextField billetes10;
     private javax.swing.JButton editar;
     private javax.swing.JButton eliminar;
-    private javax.swing.JTextField estado;
+    private javax.swing.JTextField idcajero;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lb10;
     private javax.swing.JLabel lb100;
     private javax.swing.JLabel lb20;
     private javax.swing.JLabel lb50;
-    private javax.swing.JLabel lestado;
     private javax.swing.JButton listar;
     private javax.swing.JLabel lopcionescajeros;
     private javax.swing.JLabel ltitulo;
     private javax.swing.JLabel opcionesbilletes;
     private javax.swing.JButton quitarbilletes;
     private javax.swing.JButton regresar;
+    private javax.swing.JTextArea salida;
     private javax.swing.JTable tabla;
     // End of variables declaration//GEN-END:variables
 }

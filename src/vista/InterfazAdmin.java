@@ -115,16 +115,19 @@ public class InterfazAdmin extends javax.swing.JFrame {
     private void IngresaradminclienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IngresaradminclienteActionPerformed
         InterfazOpcionesCliente inter=new InterfazOpcionesCliente();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_IngresaradminclienteActionPerformed
 
     private void ingresaradmincajeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ingresaradmincajeroActionPerformed
        InterfazOpcionesAdminCajero inter=new InterfazOpcionesAdminCajero();
        inter.setVisible(rootPaneCheckingEnabled);
+       dispose();
     }//GEN-LAST:event_ingresaradmincajeroActionPerformed
 
     private void regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_regresarActionPerformed
         InterfazInicio inter=new InterfazInicio();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_regresarActionPerformed
 
     /**

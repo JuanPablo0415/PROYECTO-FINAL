@@ -5,6 +5,9 @@
 package vista;
 
 import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
+import controlador.CControlAdmin;
+import modelo.CClientes;
 
 /**
  *
@@ -14,15 +17,15 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
 
     //modelo para manipular la tabla
     DefaultTableModel modelo;
-    
+    CControlAdmin c = new CControlAdmin();
+
     /**
      * Creates new form InterfazOpcionesCliente
      */
     public InterfazOpcionesCliente() {
         initComponents();
-        
-        
-          //inicio el modelo para manipular la tabla
+
+        //inicio el modelo para manipular la tabla
         modelo = (DefaultTableModel) tabla.getModel();
 
         // Mostrar líneas de la tabla
@@ -55,11 +58,9 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
         lciudad = new javax.swing.JLabel();
         ciudades = new javax.swing.JTextField();
         lncuenta = new javax.swing.JLabel();
-        ncuenta = new javax.swing.JTextField();
+        nucuenta = new javax.swing.JTextField();
         lsaldo = new javax.swing.JLabel();
         saldo = new javax.swing.JTextField();
-        lestado = new javax.swing.JLabel();
-        estado = new javax.swing.JTextField();
         listar = new javax.swing.JButton();
         agregar = new javax.swing.JButton();
         editar = new javax.swing.JButton();
@@ -68,6 +69,10 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
         buscarclienteid = new javax.swing.JButton();
         consignardineroc = new javax.swing.JButton();
         retirardineroc = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        salida = new javax.swing.JTextArea();
+        lidcliente = new javax.swing.JLabel();
+        idclien = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -103,9 +108,9 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
 
         lncuenta.setText("#Cuenta:");
 
-        ncuenta.addActionListener(new java.awt.event.ActionListener() {
+        nucuenta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ncuentaActionPerformed(evt);
+                nucuentaActionPerformed(evt);
             }
         });
 
@@ -117,9 +122,12 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
             }
         });
 
-        lestado.setText("Estado:");
-
         listar.setText("Listar");
+        listar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                listarActionPerformed(evt);
+            }
+        });
 
         agregar.setText("Agregar");
         agregar.addActionListener(new java.awt.event.ActionListener() {
@@ -129,16 +137,52 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
         });
 
         editar.setText("Editar");
+        editar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                editarActionPerformed(evt);
+            }
+        });
 
         eliminar.setText("Eliminar");
+        eliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                eliminarActionPerformed(evt);
+            }
+        });
 
         buscarclienten.setText("Buscar cliente por nombre");
+        buscarclienten.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buscarclientenActionPerformed(evt);
+            }
+        });
 
         buscarclienteid.setText("Buscar cliente por id");
+        buscarclienteid.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buscarclienteidActionPerformed(evt);
+            }
+        });
 
         consignardineroc.setText("Consignar dinero a cliente");
+        consignardineroc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                consignardinerocActionPerformed(evt);
+            }
+        });
 
         retirardineroc.setText("Retirar dinero a cliente");
+        retirardineroc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                retirardinerocActionPerformed(evt);
+            }
+        });
+
+        salida.setColumns(20);
+        salida.setRows(5);
+        jScrollPane1.setViewportView(salida);
+
+        lidcliente.setText("Id:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -155,7 +199,7 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lncuenta)
                                 .addGap(18, 18, 18)
-                                .addComponent(ncuenta))
+                                .addComponent(nucuenta))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lnombre)
                                 .addGap(18, 18, 18)
@@ -168,47 +212,52 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(apellidos)
                             .addComponent(saldo, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE))
-                        .addGap(55, 55, 55)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(ltelefono)
-                            .addComponent(lestado))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
+                                .addGap(55, 55, 55)
+                                .addComponent(ltelefono)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(54, 54, 54)
                                 .addComponent(lciudad, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(ciudades, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(estado, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(92, 92, 92)
+                                .addComponent(lidcliente)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(idclien, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(147, 147, 147)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 973, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(156, 156, 156)
+                        .addGap(28, 28, 28)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(agregar)
                             .addComponent(listar))
-                        .addGap(43, 43, 43)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(editar)
                             .addComponent(eliminar))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGap(245, 245, 245)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(17, 17, 17)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(180, 180, 180)
-                                .addComponent(buscarclienten)
-                                .addGap(194, 194, 194)
-                                .addComponent(consignardineroc))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(200, 200, 200)
-                                .addComponent(buscarclienteid)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(retirardineroc)))))
-                .addContainerGap(47, Short.MAX_VALUE))
+                                .addComponent(buscarclienteid))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 12, Short.MAX_VALUE)
+                                .addComponent(buscarclienten)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(consignardineroc, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(retirardineroc, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(74, 74, 74)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 973, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(62, 62, 62))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(REGRESAR)
-                .addGap(509, 509, 509))
+                .addGap(521, 521, 521))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -228,49 +277,222 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lncuenta)
-                    .addComponent(ncuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nucuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lsaldo)
                     .addComponent(saldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lestado)
-                    .addComponent(estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                    .addComponent(lidcliente)
+                    .addComponent(idclien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(listar)
-                    .addComponent(editar)
-                    .addComponent(buscarclienten)
-                    .addComponent(consignardineroc))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(agregar)
-                    .addComponent(eliminar)
-                    .addComponent(buscarclienteid)
-                    .addComponent(retirardineroc))
-                .addGap(31, 31, 31)
-                .addComponent(REGRESAR)
-                .addGap(16, 16, 16))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(listar)
+                            .addComponent(editar)
+                            .addComponent(consignardineroc)
+                            .addComponent(buscarclienten))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(agregar)
+                                .addComponent(eliminar))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(retirardineroc)
+                                    .addComponent(buscarclienteid))))
+                        .addGap(55, 55, 55))
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(REGRESAR)
+                        .addContainerGap(11, Short.MAX_VALUE))))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void REGRESARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_REGRESARActionPerformed
-        InterfazAdmin inter=new InterfazAdmin();
+        InterfazAdmin inter = new InterfazAdmin();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_REGRESARActionPerformed
 
-    private void ncuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ncuentaActionPerformed
+    private void nucuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nucuentaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_ncuentaActionPerformed
+    }//GEN-LAST:event_nucuentaActionPerformed
 
     private void saldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saldoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_saldoActionPerformed
 
     private void agregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarActionPerformed
-        // TODO add your handling code here:
+
+        int ncuenta = Integer.parseInt(nucuenta.getText().trim());
+        double saldo2 = Integer.parseInt(saldo.getText().trim());
+
+        if (!nombres.getText().trim().isEmpty() && !apellidos.getText().trim().isEmpty() && !telefono.getText().trim().isEmpty()
+                && !ciudades.getText().trim().isEmpty() && !nucuenta.getText().trim().isEmpty()
+                && !saldo.getText().trim().isEmpty()) {
+
+            int bandera = c.ingresarcliente(nombres.getText(), apellidos.getText(), telefono.getText(), ciudades.getText(), ncuenta, saldo2);
+            if (bandera == 1) {
+                salida.setText("Se ha agregado el cliente correctamente");
+            } else if (bandera == 0) {
+                salida.setText("El cliente ya existe, ingresa uno diferente");
+            }
+        } else {
+            salida.setText("Por favor complete todos los campos antes de agregar el contacto");
+        }
     }//GEN-LAST:event_agregarActionPerformed
+
+    private void listarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listarActionPerformed
+        ArrayList<CClientes> listacliente = new ArrayList<>();
+
+        //limpio la tabla antes de llenar valores
+        modelo.setRowCount(0);
+
+        listacliente = c.listarclientes();
+
+        for (CClientes cli : listacliente) {
+            modelo.addRow(new Object[]{cli.getId(), cli.getNombre(), cli.getApellido(), cli.getTelefono(), cli.getCiudad(), cli.getNcuenta(), cli.getSaldo(), cli.getEstado()});
+        }
+
+        // Mostrar mensaje según el resultado
+        if (modelo.getRowCount() == 0) {
+            salida.setText("No se encontraron contactos");
+        } else {
+            salida.setText("Contactos encontrados: " + modelo.getRowCount());
+        }
+
+    }//GEN-LAST:event_listarActionPerformed
+
+    private void editarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarActionPerformed
+
+        if (!idclien.getText().trim().isEmpty() && !nombres.getText().trim().isEmpty() && !apellidos.getText().trim().isEmpty() && !telefono.getText().trim().isEmpty() && !ciudades.getText().trim().isEmpty() && !nucuenta.getText().trim().isEmpty() && !saldo.getText().trim().isEmpty()) {
+            int ncuenta = Integer.parseInt(nucuenta.getText().trim());
+            double Saldo = Integer.parseInt(saldo.getText().trim());
+            int idcli = Integer.parseInt(idclien.getText().trim());
+
+            int valor = c.editarcliente(idcli, nombres.getText(), apellidos.getText(), telefono.getText(), ciudades.getText(), ncuenta, Saldo);
+
+            if (valor == 1) {
+                salida.setText("El cliente se editó correctamente");
+            } else if (valor == -1) {
+                salida.setText("El cliente se encuentra ocupado");
+            } else if (valor == 0) {
+                salida.setText("El cliente con este id no existe");
+            }
+
+        } else {
+            salida.setText("Ingrese datos para editar al cliente");
+        }
+
+    }//GEN-LAST:event_editarActionPerformed
+
+    private void eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eliminarActionPerformed
+        if (!idclien.getText().trim().isEmpty()) {
+            int idcli = Integer.parseInt(idclien.getText().trim());
+            int valor = c.borrarcliente(idcli);
+
+            if (valor == 1) {
+                salida.setText("El cliente se eliminó correctamente");
+            } else if (valor == 0) {
+                salida.setText("El cliente se encuentra ocupado");
+            } else if (valor == -1) {
+                salida.setText("El cliente con este id no existe");
+            }
+        } else {
+            salida.setText("Ingrese un id de cliente para eliminar");
+        }
+    }//GEN-LAST:event_eliminarActionPerformed
+
+    private void buscarclientenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarclientenActionPerformed
+       modelo.setRowCount(0);
+       
+       if(!nombres.getText().trim().isEmpty()){
+           ArrayList<CClientes> listanombres=new ArrayList<>();
+           listanombres=c.buscarclientepornombre(nombres.getText());
+           
+           for (CClientes cli : listanombres) {
+            modelo.addRow(new Object[]{cli.getId(), cli.getNombre(), cli.getApellido(), cli.getTelefono(), cli.getCiudad(), cli.getNcuenta(), cli.getSaldo(), cli.getEstado()});
+           }
+
+           
+           if(modelo.getRowCount()==0){
+               salida.setText("No se encontraron contactos con este nombre");
+           }else{
+               salida.setText("Contactos encontrados: "+ modelo.getRowCount());
+           }
+       }else{
+           salida.setText("ingrese un nombre para buscar al cliente");
+       }
+    }//GEN-LAST:event_buscarclientenActionPerformed
+
+    private void buscarclienteidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarclienteidActionPerformed
+        modelo.setRowCount(0);
+        
+        if(!idclien.getText().trim().isEmpty()){
+            int idcli=Integer.parseInt(idclien.getText().trim());
+            
+            ArrayList<CClientes> listaid=new ArrayList<>();
+            listaid=c.buscarclienteid(idcli);
+            
+            for(CClientes cli: listaid){
+                modelo.addRow(new Object[]{cli.getId(), cli.getNombre(), cli.getApellido(), cli.getTelefono(), cli.getCiudad(), cli.getNcuenta(), cli.getSaldo(), cli.getEstado()});
+            }
+            
+            if(modelo.getRowCount()==0){
+                salida.setText("No hay contactos con este id");
+            }else{
+                salida.setText("Contactos encontrados: "+ modelo.getRowCount());
+            }
+                
+        }else{
+            salida.setText("Ingrese un ide para buscar el cliemte");
+        }
+        
+    }//GEN-LAST:event_buscarclienteidActionPerformed
+
+    private void consignardinerocActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consignardinerocActionPerformed
+        if(!idclien.getText().trim().isEmpty() && !saldo.getText().trim().isEmpty()){
+            int idcli=Integer.parseInt(idclien.getText().trim());
+            double saldocgn=Integer.parseInt(saldo.getText().trim());
+            
+            int valor=c.consignardinero(idcli, saldocgn);
+            
+            if(valor==1){
+                salida.setText("Se ha consigando el dinero correctamente");
+            }else if(valor==0){
+                salida.setText("El cliente esta ocupado");
+            }else if(valor==-1){
+                salida.setText("El cliente con este id no existe");
+            }
+        }else{
+            salida.setText("Ingrese un id y saldo a consignar");
+        }
+    }//GEN-LAST:event_consignardinerocActionPerformed
+
+    private void retirardinerocActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_retirardinerocActionPerformed
+        if(!idclien.getText().trim().isEmpty() && !saldo.getText().trim().isEmpty()){
+            int idcli=Integer.parseInt(idclien.getText().trim());
+            double saldoretirar=Integer.parseInt(saldo.getText().trim());
+            
+            int valor=c.retirardinero(idcli, saldoretirar);
+            
+            if(valor==1){
+                salida.setText("Se ha retirado el dinero correctamente");
+            }else if(valor==0){
+                salida.setText("El cliente esta ocupado");
+            }else if(valor==-1){
+                salida.setText("El cliente con este id no existe");
+            }
+        }else{
+            salida.setText("Ingrese un id y saldo a retirar");
+        }
+    }//GEN-LAST:event_retirardinerocActionPerformed
 
     /**
      * @param args the command line arguments
@@ -317,21 +539,23 @@ public class InterfazOpcionesCliente extends javax.swing.JFrame {
     private javax.swing.JButton consignardineroc;
     private javax.swing.JButton editar;
     private javax.swing.JButton eliminar;
-    private javax.swing.JTextField estado;
+    private javax.swing.JTextField idclien;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lapellido;
     private javax.swing.JLabel lciudad;
-    private javax.swing.JLabel lestado;
+    private javax.swing.JLabel lidcliente;
     private javax.swing.JButton listar;
     private javax.swing.JLabel lncuenta;
     private javax.swing.JLabel lnombre;
     private javax.swing.JLabel lsaldo;
     private javax.swing.JLabel ltelefono;
     private javax.swing.JLabel ltitulo;
-    private javax.swing.JTextField ncuenta;
     private javax.swing.JTextField nombres;
+    private javax.swing.JTextField nucuenta;
     private javax.swing.JButton retirardineroc;
     private javax.swing.JTextField saldo;
+    private javax.swing.JTextArea salida;
     private javax.swing.JTable tabla;
     private javax.swing.JTextField telefono;
     // End of variables declaration//GEN-END:variables

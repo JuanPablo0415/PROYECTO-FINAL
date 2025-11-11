@@ -96,11 +96,13 @@ public class InterfazInicio extends javax.swing.JFrame {
     private void EcajeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EcajeroActionPerformed
         Cajero inter=new Cajero();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_EcajeroActionPerformed
 
     private void EadminActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EadminActionPerformed
         InterfazAdmin inter=new InterfazAdmin();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_EadminActionPerformed
 
     private void salirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirActionPerformed

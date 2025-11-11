@@ -53,6 +53,7 @@ public class Cajero extends javax.swing.JFrame {
         Bregresar = new javax.swing.JButton();
         jScrollPane3 = new javax.swing.JScrollPane();
         Tabla = new javax.swing.JTextArea();
+        cancelar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -168,12 +169,14 @@ public class Cajero extends javax.swing.JFrame {
         Tabla.setRows(5);
         jScrollPane3.setViewportView(Tabla);
 
+        cancelar.setText("CANCELAR");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(264, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(201, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(Bregresar)
@@ -190,12 +193,6 @@ public class Cajero extends javax.swing.JFrame {
                             .addGap(280, 280, 280)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(Bretirar)
-                                .addGap(18, 18, 18)
-                                .addComponent(Bcorregir)
-                                .addGap(18, 18, 18)
-                                .addComponent(Blimpiar))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(Bn4)
@@ -218,10 +215,19 @@ public class Cajero extends javax.swing.JFrame {
                                         .addComponent(Bn9)))
                                 .addGap(80, 80, 80))
                             .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(222, 222, 222))
+                        .addGap(237, 237, 237))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(Loprimanumeros)
-                        .addGap(294, 294, 294))))
+                        .addGap(294, 294, 294))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(Bretirar)
+                        .addGap(18, 18, 18)
+                        .addComponent(Bcorregir)
+                        .addGap(18, 18, 18)
+                        .addComponent(Blimpiar)
+                        .addGap(18, 18, 18)
+                        .addComponent(cancelar)
+                        .addGap(177, 177, 177))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -254,7 +260,8 @@ public class Cajero extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Bcorregir)
                     .addComponent(Blimpiar)
-                    .addComponent(Bretirar))
+                    .addComponent(Bretirar)
+                    .addComponent(cancelar))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -464,6 +471,7 @@ public class Cajero extends javax.swing.JFrame {
     private void BregresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BregresarActionPerformed
         InterfazInicio inter=new InterfazInicio();
         inter.setVisible(rootPaneCheckingEnabled);
+        dispose();
     }//GEN-LAST:event_BregresarActionPerformed
 
     /**
@@ -521,6 +529,7 @@ public class Cajero extends javax.swing.JFrame {
     private javax.swing.JLabel Loprimanumeros;
     private javax.swing.JLabel LtituloCajero;
     private javax.swing.JTextArea Tabla;
+    private javax.swing.JButton cancelar;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTextArea mostrar;

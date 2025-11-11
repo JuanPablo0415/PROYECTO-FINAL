@@ -4,10 +4,23 @@
  */
 package modelo;
 
+import java.sql.Connection;
+import java.util.ArrayList;
+
 /**
  *
  * @author juanp
  */
 public class CConsuCajero {
+    
+    Connection con;
+    String query;
+
+    public CConsuCajero() {
+    }
+    
+    
+    
+    
     
 }// fin de la clase
