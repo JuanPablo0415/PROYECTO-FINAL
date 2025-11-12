@@ -4,6 +4,8 @@
  */
 package vista;
 
+import controlador.CControlCajero;
+import javax.swing.table.DefaultTableModel;
 import java.util.HashMap;
 
 /**
@@ -12,15 +14,20 @@ import java.util.HashMap;
  */
 public class Cajero extends javax.swing.JFrame {
 
-    //VARIABLES GLOBALES
-    HashMap<Integer, Integer> cajero = new HashMap<>();
-    int valori = 0;
+    DefaultTableModel modelo;
+    CControlCajero c = new CControlCajero();
 
     /**
      * Creates new form Cajero
      */
     public Cajero() {
         initComponents();
+
+        modelo = (DefaultTableModel) tabla.getModel();
+        tabla.setShowHorizontalLines(true);
+        tabla.setShowVerticalLines(true);
+        tabla.setGridColor(java.awt.Color.BLACK);
+
     }// fin del constructor
 
     /**
@@ -51,9 +58,15 @@ public class Cajero extends javax.swing.JFrame {
         Loprimanumeros = new javax.swing.JLabel();
         Bcorregir = new javax.swing.JButton();
         Bregresar = new javax.swing.JButton();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        Tabla = new javax.swing.JTextArea();
-        cancelar = new javax.swing.JButton();
+        salir = new javax.swing.JButton();
+        lidcliente = new javax.swing.JLabel();
+        lidcajero = new javax.swing.JLabel();
+        lncuenta = new javax.swing.JLabel();
+        idcli = new javax.swing.JTextField();
+        idcaj = new javax.swing.JTextField();
+        ncuenta = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tabla = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -165,25 +178,54 @@ public class Cajero extends javax.swing.JFrame {
             }
         });
 
-        Tabla.setColumns(20);
-        Tabla.setRows(5);
-        jScrollPane3.setViewportView(Tabla);
+        salir.setText("SALIR");
+        salir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                salirActionPerformed(evt);
+            }
+        });
 
-        cancelar.setText("CANCELAR");
+        lidcliente.setText("ID CLIENTE:");
+
+        lidcajero.setText("ID CAJERO:");
+
+        lncuenta.setText("NCUENTA:");
+
+        tabla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Billetes", "Cantidad"
+            }
+        ));
+        jScrollPane2.setViewportView(tabla);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(201, Short.MAX_VALUE)
+                .addGap(41, 41, 41)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(Bregresar)
-                        .addGap(324, 324, 324))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(241, 241, 241))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lncuenta)
+                        .addGap(18, 18, 18)
+                        .addComponent(ncuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(lidcliente)
+                            .addGap(18, 18, 18)
+                            .addComponent(idcli, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(lidcajero)
+                            .addGap(18, 18, 18)
+                            .addComponent(idcaj))))
+                .addGap(40, 80, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                             .addComponent(LtituloCajero)
@@ -192,8 +234,19 @@ public class Cajero extends javax.swing.JFrame {
                             .addComponent(Lingreseretiro)
                             .addGap(280, 280, 280)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(241, 241, 241))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(Loprimanumeros)
+                        .addGap(294, 294, 294))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(Bretirar)
+                        .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(Bn4)
                                     .addComponent(Bn1)
@@ -214,31 +267,44 @@ public class Cajero extends javax.swing.JFrame {
                                         .addGap(18, 18, 18)
                                         .addComponent(Bn9)))
                                 .addGap(80, 80, 80))
-                            .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(237, 237, 237))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(Bcorregir)
+                                .addGap(18, 18, 18)
+                                .addComponent(Blimpiar)))
+                        .addGap(205, 205, 205))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(Loprimanumeros)
-                        .addGap(294, 294, 294))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(Bretirar)
-                        .addGap(18, 18, 18)
-                        .addComponent(Bcorregir)
-                        .addGap(18, 18, 18)
-                        .addComponent(Blimpiar)
-                        .addGap(18, 18, 18)
-                        .addComponent(cancelar)
-                        .addGap(177, 177, 177))))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(Bregresar)
+                                .addGap(38, 38, 38)
+                                .addComponent(salir)))
+                        .addGap(217, 217, 217))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(LtituloCajero, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(Lingreseretiro)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(Loprimanumeros)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(Lingreseretiro)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(Loprimanumeros))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lidcliente)
+                            .addComponent(idcli, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(39, 39, 39)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lidcajero)
+                            .addComponent(idcaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(40, 40, 40)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lncuenta)
+                            .addComponent(ncuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Bn1)
@@ -260,13 +326,14 @@ public class Cajero extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Bcorregir)
                     .addComponent(Blimpiar)
-                    .addComponent(Bretirar)
-                    .addComponent(cancelar))
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(Bregresar)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(Bretirar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Bregresar)
+                    .addComponent(salir))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
 
         pack();
@@ -329,132 +396,49 @@ public class Cajero extends javax.swing.JFrame {
     }//GEN-LAST:event_Bn0ActionPerformed
 
     private void BretirarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BretirarActionPerformed
-       
-        if (cajero.isEmpty()) {
-            cajero.put(10000, 100);
-            cajero.put(20000, 100);
-            cajero.put(50000, 100);
-            cajero.put(100000, 100);
-            cajero.put(200000, 100);
-        }
+        if (!idcaj.getText().isEmpty() && !idcli.getText().isEmpty() && !ncuenta.getText().isEmpty() && !mostrar.getText().isEmpty()) {
 
-        Tabla.setText("\nCantidad de dinero en el cajero\n");
-        for (int clave : cajero.keySet()) {
-            Tabla.setText(Tabla.getText() + "Billete " + clave + " : " + cajero.get(clave) + "\n");
-        }
+            int iddelcaj = Integer.parseInt(idcaj.getText().trim());
+            int iddelcli = Integer.parseInt(idcli.getText().trim());
+            int nucuenta = Integer.parseInt(ncuenta.getText().trim());
+            int monto = Integer.parseInt(mostrar.getText().trim());
 
-        //DECLARACION DE VARIABLES
-        
-        valori=Integer.parseInt(mostrar.getText());
-        boolean RetiroValido = true;
-        String resultado = "Retiro exitoso:\n";
+            int valor = c.retirardinero(iddelcli, nucuenta, iddelcaj, monto);
 
-        if (valori== 0) {
-            mostrar.setText("Ingrese un valor mayor a 10.000 para poder retirar.");
-            return;
-        }
+            if (valor == 1) {
+                mostrar.setText(c.resultado());
 
-        if (valori < 10000 || valori > 1000000) {
-            mostrar.setText("No se puede retirar esta cantidad, tiene que estar en el siguiente rango: 10.000 - 1.000.000");
-            return;
-        }
+                modelo.setRowCount(0);
+                HashMap<Integer, Integer> billetes = c.cajero();
 
-        if (valori% 10000 != 0) {
-            mostrar.setText("No se puede sacar esta cantidad, tiene que ser múltiplo de diez.");
-            return;
-        }
-
-        //---------------------------VALIDACION DE CASOS ESPECIALES\\----------------------------
-        if (valori == 10000) {
-            if (cajero.get(10000) >= 1) {
-                cajero.replace(10000, cajero.get(10000) - 1);
-                resultado += "Billete de 10000: 1\n";
-            } else {
-                RetiroValido = false;
-            }//FIN DEL ELSE
-        } else if (valori == 20000) {
-            if (cajero.get(20000) >= 1) {
-                cajero.replace(20000, cajero.get(20000) - 1);
-                resultado += "Billete de 20000: 1\n";
-            } else {
-                RetiroValido = false;
-            }
-        } else if (valori == 50000) {
-            if (cajero.get(20000) >= 2 && cajero.get(10000) >= 1) {
-                cajero.replace(20000, cajero.get(20000) - 2);
-                cajero.replace(10000, cajero.get(10000) - 1);
-                resultado += "Billete de 20000: 2\nBillete de 10000: 1\n";
-            } else {
-                RetiroValido = false;
-            }
-        } else if (valori == 100000) {
-            if (cajero.get(50000) >= 1 && cajero.get(20000) >= 2 && cajero.get(10000) >= 1) {
-                cajero.replace(50000, cajero.get(50000) - 1);
-                cajero.replace(20000, cajero.get(20000) - 2);
-                cajero.replace(10000, cajero.get(10000) - 1);
-                resultado += "Billete de 50000: 1\nBillete de 20000: 2\nBillete de 10000: 1\n";
-            } else {
-                RetiroValido = false;
+                int[] valores = {10000, 20000, 50000, 100000};
+                for (int valor2 : valores) {
+                    if (billetes.containsKey(valor2)) {
+                        modelo.addRow(new Object[]{valor2, billetes.get(valor2)});
+                    }
+                }
+            } else if (valor == 2) {
+                mostrar.setText("El cliente no existe.");
+            } else if (valor == 3) {
+                mostrar.setText("Saldo insuficiente.");
+            } else if (valor == 4) {
+                mostrar.setText("El cajero no existe.");
+            } else if (valor == 5) {
+                mostrar.setText("Monto no permitido, solo múltiplos de 10.000.");
+            } else if (valor == 6) {
+                mostrar.setText("Monto no permitido, solo se puede entre 10.000 y 1.000.000.");
+            } else if (valor == 7) {
+                mostrar.setText("No hay billetes suficientes para retirar.");
+            } else if (valor == 8) {
+                mostrar.setText("El cliente está ocupado.");
+            } else if (valor == 9) {
+                mostrar.setText("El cajero está ocupado.");
+            } else if (valor == 10) {
+                mostrar.setText("Ingrese un valor entre 10.000 y 1.000.000.");
             }
         } else {
-            
-            //-----------------------------PARA CUALQUIER VALOR FUERA DE LOS ESPECIALES\\--------------------
-            
-            int Vrestante = valori;
-
-            // Regla: siempre dar al menos 1x50000, 2x20000 y 1x10000 si es posible
-            if (valori > 100000) {
-                if (cajero.get(50000) >= 1 && cajero.get(20000) >= 2 && cajero.get(10000) >= 1) {
-                    cajero.replace(50000, cajero.get(50000) - 1);
-                    cajero.replace(20000, cajero.get(20000) - 2);
-                    cajero.replace(10000, cajero.get(10000) - 1);
-                    resultado += "Billete de 50000: 1\nBillete de 20000: 2\nBillete de 10000: 1\n";
-                    Vrestante -= 100000; // ya se entregaron 100k en billetes base
-                }
-            }
-            
-            //DECLARACION DE VARIABLES
-               
-                int disponibles;
-                int cantidadNecesaria;
-                int cantidad;  // cuántos billetes realmente se entregarán
-
-            int valores[] = {200000, 100000, 50000, 20000, 10000};
-            for (int valor : valores) {
-                disponibles = cajero.get(valor);
-                cantidadNecesaria = Vrestante / valor; // cuántos billetes de ese valor necesito
-
-                if (cantidadNecesaria > disponibles) {
-                    cantidad = disponibles;
-                } else {
-                    cantidad = cantidadNecesaria;
-                }
-
-                if (cantidad > 0) {
-                    cajero.replace(valor, cajero.get(valor) - cantidad);
-                    resultado += "Billete de " + valor + ": " + cantidad + "\n";
-                    Vrestante -= valor * cantidad; // reduce lo que falta por entregar
-                }
-            }
-
-            if (Vrestante != 0) {
-                RetiroValido = false;
-            }
+            mostrar.setText("Ingrese los datos necesarios para retirar.");
         }
-
-        // Mostrar resultados
-        if (RetiroValido) {
-            mostrar.setText(resultado);
-        } else {
-            mostrar.setText("No hay suficientes billetes para completar el retiro.");
-        }
-
-        // Actualizar cajero
-        Tabla.setText("\nCantidad de dinero en el cajero\n");
-        for (int clave : cajero.keySet()) {
-            Tabla.setText(Tabla.getText() + "Billete " + clave + " : " + cajero.get(clave) + "\n");
-        }
-
         //Fin boton retirar
     }//GEN-LAST:event_BretirarActionPerformed
 
@@ -469,10 +453,14 @@ public class Cajero extends javax.swing.JFrame {
     }//GEN-LAST:event_BcorregirActionPerformed
 
     private void BregresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BregresarActionPerformed
-        InterfazInicio inter=new InterfazInicio();
+        InterfazInicio inter = new InterfazInicio();
         inter.setVisible(rootPaneCheckingEnabled);
         dispose();
     }//GEN-LAST:event_BregresarActionPerformed
+
+    private void salirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_salirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -528,10 +516,16 @@ public class Cajero extends javax.swing.JFrame {
     private javax.swing.JLabel Lingreseretiro;
     private javax.swing.JLabel Loprimanumeros;
     private javax.swing.JLabel LtituloCajero;
-    private javax.swing.JTextArea Tabla;
-    private javax.swing.JButton cancelar;
+    private javax.swing.JTextField idcaj;
+    private javax.swing.JTextField idcli;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lidcajero;
+    private javax.swing.JLabel lidcliente;
+    private javax.swing.JLabel lncuenta;
     private javax.swing.JTextArea mostrar;
+    private javax.swing.JTextField ncuenta;
+    private javax.swing.JButton salir;
+    private javax.swing.JTable tabla;
     // End of variables declaration//GEN-END:variables
 }

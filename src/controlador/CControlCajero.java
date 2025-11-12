@@ -7,6 +7,7 @@ package controlador;
 import java.sql.Connection;
 import modelo.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  *
@@ -20,7 +21,22 @@ public class CControlCajero {
 
     public CControlCajero() {
     }
+    
+    
+     public int retirardinero(int idcli, int ncuenta, int idcaj, int dinero) {
+        conecta = con.conectar();
+        int valor = consulta.RetirarDineroClienteCajero(conecta, idcli, ncuenta, idcaj, dinero);
+        con.desconectar(conecta);
+        return valor;
+    } 
    
+    public String resultado(){
+        return consulta.getResultado();
+    } 
+    
+    public HashMap cajero(){
+       return consulta.getCajero();
+    }
    
     
     
